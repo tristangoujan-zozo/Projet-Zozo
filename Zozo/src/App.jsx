@@ -141,7 +141,7 @@ function cloneNotes(notes) {
   return notes.map((cellNotes) => new Set(cellNotes));
 }
 
-function SudokuBoard({ values, notes, clues, selectedCell, onSelectCell, conflicts }) {
+function SudokuBoard({ values, solution, notes, clues, selectedCell, onSelectCell, conflicts }) {
   const selectedValue = selectedCell === null ? 0 : values[selectedCell];
   const selectedRow = selectedCell === null ? -1 : Math.floor(selectedCell / 9);
   const selectedColumn = selectedCell === null ? -1 : selectedCell % 9;
@@ -153,6 +153,7 @@ function SudokuBoard({ values, notes, clues, selectedCell, onSelectCell, conflic
         const column = index % 9;
         const cellNotes = notes[index];
         const isSelected = index === selectedCell;
+        const isIncorrect = value !== 0 && value !== solution[index];
         const isRelated = selectedCell !== null
           && (row === selectedRow
             || column === selectedColumn
@@ -166,6 +167,7 @@ function SudokuBoard({ values, notes, clues, selectedCell, onSelectCell, conflic
           isRelated ? 'is-related' : '',
           isMatching ? 'is-matching' : '',
           conflicts.has(index) ? 'has-conflict' : '',
+          isIncorrect ? 'is-incorrect' : '',
           column === 2 || column === 5 ? 'box-right' : '',
           row === 2 || row === 5 ? 'box-bottom' : '',
         ].filter(Boolean).join(' ');
@@ -837,6 +839,7 @@ export default function App() {
             </div>
             <MemoizedSudokuBoard
               values={values}
+              solution={level.solution}
               notes={notes}
               clues={clues}
               selectedCell={selectedCell}
