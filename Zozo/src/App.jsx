@@ -2,7 +2,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'rea
 import { Eraser, Pencil, Undo2 } from 'lucide-react';
 import Lettre from './Lettre/Lettre';
 import secretPhoto from './assets/nous.JPEG';
-import trollphoto from './assets/zozo.jpg';
+import trollphoto from './assets/zozo.JPG';
 import normanPhoto from './assets/norman.JPG';
 import './App.css';
 
@@ -84,7 +84,7 @@ const LEVELS = [
   },
 ];
 
-const GALLERY_IMAGES = Object.entries(import.meta.glob('./assets/galerie/*', {
+const GALLERY_IMAGES = Object.entries(import.meta.glob('./assets/Galerie/*', {
   eager: true,
   query: '?url',
   import: 'default',
