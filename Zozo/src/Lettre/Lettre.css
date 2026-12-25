@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora&display=swap');
+ 
+.lettre {
+  margin: 28px 0 0;
+  padding: 32px clamp(20px, 6vw, 44px);
+  border: 1px solid #dce3dc;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(38 61 49 / 12%);
+  color: #202c29;
+  font: 16px/1.75 Lora, Georgia, serif;
+  text-align: left;
+}
+ 
+.lettre p { margin: 0 0 1.1em; }
+ 
+.lettre .lettre-titre,
+.lettre .lettre-amour,
+.lettre .lettre-signature {
+  color: #1e5948;
+  font-family: Caveat, cursive;
+  font-size: 28px;
+  line-height: 1.3;
+}
+ 
+.lettre .lettre-amour { text-align: center; }
+ 
+.lettre .lettre-signature {
+  margin: 0;
+  text-align: right;
+}
+ 
