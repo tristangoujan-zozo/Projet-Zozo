@@ -496,6 +496,10 @@ function ScratchCard({ image, index }) {
 }
 
 function BonusPage({ onReturn }) {
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <section className="secret-page" aria-labelledby="bonus-title">
       <header className="secret-header">
@@ -637,7 +641,12 @@ export default function App() {
   if (isBonusPage) {
     return (
       <main className="app-shell">
-        <BonusPage onReturn={() => setIsBonusPage(false)} />
+        <BonusPage
+          onReturn={() => {
+            setIsBonusPage(false);
+            setIsTopSecretPage(true);
+          }}
+        />
       </main>
     );
   }
@@ -675,7 +684,10 @@ export default function App() {
             setIsRealSecretPage(true);
           }}
           onOpenGallery={() => setIsGalleryPage(true)}
-          onOpenBonus={() => setIsBonusPage(true)}
+          onOpenBonus={() => {
+            setIsTopSecretPage(false);
+            setIsBonusPage(true);
+          }}
         />
       </main>
     );
